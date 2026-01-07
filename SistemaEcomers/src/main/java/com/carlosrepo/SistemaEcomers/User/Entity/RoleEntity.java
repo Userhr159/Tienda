@@ -20,5 +20,5 @@ public class RoleEntity {
     @Column(unique = true, nullable = false)
     private String nombre; // ROLE_USER, ROLE_ADMIN
 
-    // getters y setters
+
 }

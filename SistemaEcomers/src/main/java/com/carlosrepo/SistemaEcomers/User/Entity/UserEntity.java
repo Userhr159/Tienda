@@ -27,5 +27,5 @@ public class UserEntity {
     @JoinColumn(name = "role_id", nullable = false)
     private RoleEntity role;
 
-    // getters y setters
+
 }

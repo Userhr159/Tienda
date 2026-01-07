@@ -1,5 +1,6 @@
 package com.carlosrepo.SistemaEcomers.User.Service;
 
+import com.carlosrepo.SistemaEcomers.Common.exception.BusinessException;
 import com.carlosrepo.SistemaEcomers.User.Dto.UserCreateDTO;
 import com.carlosrepo.SistemaEcomers.User.Dto.UserResponseDTO;
 import com.carlosrepo.SistemaEcomers.User.Dto.UserUpdateDTO;
@@ -24,7 +25,7 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO create(UserCreateDTO dto) {
 
         if (userRepository.existsByEmail(dto.getEmail())) {
-            throw new RuntimeException("El email ya está registrado");
+            throw new BusinessException("El email ya está registrado");
         }
 
         UserEntity user = UserMapper.toEntity(dto);
@@ -34,7 +35,7 @@ public class UserServiceImpl implements UserService {
 
         // Rol por defecto
         RoleEntity roleUser = roleRepository.findByNombre("ROLE_USER")
-                .orElseThrow(() -> new RuntimeException("Rol USER no existe"));
+                .orElseThrow(() -> new BusinessException("Rol USER no existe"));
 
         user.setRole(roleUser);
 
@@ -46,7 +47,7 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO createByAdmin(UserCreateDTO dto, String role) {
 
         RoleEntity roleEntity = roleRepository.findByNombre(role)
-                .orElseThrow(() -> new RuntimeException("Rol no válido"));
+                .orElseThrow(() -> new BusinessException("Rol no válido"));
 
         UserEntity user = UserMapper.toEntity(dto);
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
@@ -60,13 +61,13 @@ public class UserServiceImpl implements UserService {
     public UserResponseDTO update(Long id, UserUpdateDTO dto) {
 
         UserEntity user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new BusinessException("Usuario no encontrado"));
 
         user.setNombre(dto.getNombre());
 
         if (dto.getRole() != null) {
             RoleEntity role = roleRepository.findByNombre(dto.getRole())
-                    .orElseThrow(() -> new RuntimeException("Rol inválido"));
+                    .orElseThrow(() -> new BusinessException("Rol inválido"));
             user.setRole(role);
         }
 
